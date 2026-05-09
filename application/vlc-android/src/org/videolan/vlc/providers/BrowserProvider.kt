@@ -74,6 +74,7 @@ import org.videolan.vlc.util.descComp
 import org.videolan.vlc.util.determineMaxNbOfDigits
 import org.videolan.vlc.util.fileReplacementMarker
 import org.videolan.vlc.util.folderReplacementMarker
+import org.videolan.vlc.util.getDateComp
 import org.videolan.vlc.util.getFilenameAscComp
 import org.videolan.vlc.util.getFilenameDescComp
 import org.videolan.vlc.util.getTvAscComp
@@ -105,6 +106,7 @@ abstract class BrowserProvider(val context: Context, val dataset: LiveDataset<Me
         Settings.showTvUi && sort == Medialibrary.SORT_ALPHA && !desc -> false
         sort == Medialibrary.SORT_ALPHA && desc -> false
         sort == Medialibrary.SORT_ALPHA && !desc -> false
+        sort == Medialibrary.SORT_INSERTIONDATE || sort == Medialibrary.SORT_LASTMODIFICATIONDATE -> false
         (sort == Medialibrary.SORT_FILENAME || sort == Medialibrary.SORT_DEFAULT) && desc -> true
         else -> true
     }
@@ -114,6 +116,8 @@ abstract class BrowserProvider(val context: Context, val dataset: LiveDataset<Me
             url != null && url.toUri().scheme == "upnp" -> null
             sort == Medialibrary.SORT_ALPHA && desc -> descComp
             sort == Medialibrary.SORT_ALPHA && !desc -> ascComp
+            sort == Medialibrary.SORT_INSERTIONDATE -> getDateComp({ (it as? MediaWrapper)?.insertionDate ?: 0L }, desc)
+            sort == Medialibrary.SORT_LASTMODIFICATIONDATE -> getDateComp({ (it as? MediaWrapper)?.lastModified ?: 0L }, desc)
             (sort == Medialibrary.SORT_FILENAME || sort == Medialibrary.SORT_DEFAULT) && desc -> getFilenameDescComp(nbOfDigits)
             else -> getFilenameAscComp(nbOfDigits)
         }

@@ -353,3 +353,13 @@ fun getFilenameDescComp(nbOfDigits: Int): Comparator<MediaLibraryItem> = Compara
     filename2?.lowercase(Locale.getDefault()).sanitizeStringForAlphaCompare(nbOfDigits)?.compareTo(filename1?.lowercase(Locale.getDefault()).sanitizeStringForAlphaCompare(nbOfDigits)
             ?: "") ?: -1
 }
+
+fun getDateComp(dateExtractor: (MediaLibraryItem) -> Long, desc: Boolean): Comparator<MediaLibraryItem> = Comparator<MediaLibraryItem> { item1, item2 ->
+    val type1 = (item1 as? MediaWrapper)?.type
+    val type2 = (item2 as? MediaWrapper)?.type
+    if (type1 == MediaWrapper.TYPE_DIR && type2 != MediaWrapper.TYPE_DIR) return@Comparator -1
+    else if (type1 != MediaWrapper.TYPE_DIR && type2 == MediaWrapper.TYPE_DIR) return@Comparator 1
+    val date1 = dateExtractor(item1)
+    val date2 = dateExtractor(item2)
+    if (desc) date2.compareTo(date1) else date1.compareTo(date2)
+}
