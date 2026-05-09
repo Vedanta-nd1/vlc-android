@@ -1,6 +1,6 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
-    ext.android_plugin_version = '8.13.2'
+    ext.android_plugin_version = '8.11.1'
     ext.kotlin_version = '2.1.20'
     ext.kotlinx_version = '1.7.1'
     repositories {
@@ -54,7 +54,7 @@ ext {
     // default ndkVersion in  android_plugin_version in 8.9.1: 27.0.12077973
     // VLC 3 needs to stick to NDK21 which is the last one supporting Android API 17
     toolchainNdkVersion = properties.getProperty('android.ndkFullVersion') ?: (vlcMajorVersion == 3 ? '21.4.7075529' : '28.2.13676358')
-    tooclchainNdkPath = properties.getProperty('android.ndkPath')
+    tooclchainNdkPath = properties.getProperty('android.ndkPath') ?: ""
     targetSdkVersion = 36
     compileSdkVersion = 36 // Dockers: 3.0=36 / 4.0=36
     desugarLib = '2.0.4'

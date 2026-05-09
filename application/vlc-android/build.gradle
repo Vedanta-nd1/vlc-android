@@ -46,7 +46,7 @@ android {
 
         vectorDrawables.useSupportLibrary = true
         ndkVersion = rootProject.ext.toolchainNdkVersion
-        if (rootProject.ext.tooclchainNdkPath != null)
+        if (rootProject.ext.tooclchainNdkPath)
             ndkPath = rootProject.ext.tooclchainNdkPath
     }
 
